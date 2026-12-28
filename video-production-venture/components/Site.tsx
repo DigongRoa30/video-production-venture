@@ -30,6 +30,39 @@ function useMotion() {
   }, []);
 }
 
+function BrandMark({ compact = false }: { compact?: boolean }) {
+  return <span className={`brand-lockup ${compact ? "brand-compact" : ""}`}>
+    <svg className="brand-symbol" viewBox="0 0 72 58" role="img" aria-label="VP monogram">
+      <path d="M5 8 L24 49 L34 49 L48 8" fill="none" stroke="currentColor" strokeWidth="8" strokeLinejoin="miter"/>
+      <path d="M34 16 H52 C65 16 66 37 52 37 H37 L31 49 H51 C76 49 78 4 51 4 H29" fill="none" stroke="#F45135" strokeWidth="8" strokeLinejoin="round"/>
+      <path d="M43 21 L54 27 L43 33 Z" fill="currentColor"/>
+    </svg>
+    {!compact && <span className="brand-type"><strong>VIDEO PRODUCTION</strong><b>VENTURE</b></span>}
+  </span>;
+}
+
+function SectionCTA({ label = "Book a partnership call" }: { label?: string }) {
+  return <div className="section-cta"><span>Ready to build a consistent content rhythm?</span><a className="btn" href={siteContent.calendly} target="_blank" rel="noreferrer">{label} <ArrowRight size={14}/></a></div>;
+}
+
+function CustomCursor() {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (window.matchMedia("(pointer: coarse), (prefers-reduced-motion: reduce)").matches) return;
+    const el = ref.current;
+    if (!el) return;
+    let x = -100, y = -100, tx = x, ty = y, raf = 0;
+    const move = (e: MouseEvent) => { tx = e.clientX; ty = e.clientY; el.classList.add("is-visible"); };
+    const animate = () => { x += (tx-x)*.22; y += (ty-y)*.22; el.style.transform = `translate3d(${x}px,${y}px,0)`; raf = requestAnimationFrame(animate); };
+    const over = (e: Event) => { const target = e.target as HTMLElement; el.classList.toggle("is-hover", !!target.closest("a,button,video,[role=button]")); };
+    window.addEventListener("mousemove", move);
+    document.addEventListener("mouseover", over);
+    raf = requestAnimationFrame(animate);
+    return () => { window.removeEventListener("mousemove", move); document.removeEventListener("mouseover", over); cancelAnimationFrame(raf); };
+  }, []);
+  return <div className="custom-cursor" ref={ref} aria-hidden="true"><span/></div>;
+}
+
 function Navigation() {
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -46,7 +79,7 @@ function Navigation() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
   return <header className={`nav ${scrolled ? "scrolled" : ""} ${hidden && !open ? "hidden" : ""}`}>
-    <a className="wordmark" href="#top" aria-label="Video Production Venture home">VIDEO PRODUCTION VENTURE</a>
+    <a className="wordmark" href="#top" aria-label="Video Production Venture home"><BrandMark/></a>
     <nav className="navlinks" aria-label="Main navigation"><a href="#work">Work</a><a href="#partnership">Why partner</a><a href="#process">Process</a><a href="#plans">Partnerships</a><a href="#faq">FAQ</a></nav>
     <a className="btn nav-cta" href={siteContent.calendly} target="_blank" rel="noreferrer">Book a partnership call <ArrowRight size={14}/></a>
     <button className="mobile-menu" onClick={() => setOpen(v => !v)} aria-expanded={open} aria-label={open ? "Close menu" : "Open menu"}>{open ? "Close" : "Menu"}</button>
@@ -145,11 +178,11 @@ function WorkDust() {
 }
 
 function Work() {
-  return <section className="section work-section" id="work"><div className="work-dust" aria-hidden="true"><WorkDust/></div><div className="wrap"><div className="section-top" data-reveal><div className="eyebrow">01 / Selected work</div><h2 className="display">Long-form, short-form<br/>and podcast editing.</h2><p>Explore selected edits from our creative team. Podcast editing is also available for ongoing shows and creators.</p></div><div className="work-grid">{siteContent.work.map((item) => <WorkCard item={item} key={item.id}/>)}</div><div className="work-links"><a href="https://aretheynine.carrd.co/" target="_blank" rel="noreferrer">More video editing samples <ArrowRight size={14}/></a><a href="https://www.behance.net/gallery/258780945/fromyola-portfolio-2026" target="_blank" rel="noreferrer">Explore graphic design work <ArrowRight size={14}/></a></div></div><div className="cross-marquee" aria-hidden="true"><div className="marquee-band marquee-band-one"><span>CREATE WITH PURPOSE ✦ EDIT WITH IMPACT ✦ BUILT TO BE SEEN ✦ CREATE WITH PURPOSE ✦ EDIT WITH IMPACT ✦ BUILT TO BE SEEN ✦</span></div><div className="marquee-band marquee-band-two"><span>VIDEO ✦ DESIGN ✦ STORY ✦ VIDEO ✦ DESIGN ✦ STORY ✦</span></div><i className="marquee-spark spark-one">✦</i><i className="marquee-spark spark-two">✧</i></div></section>;
+  return <section className="section work-section" id="work"><div className="work-dust" aria-hidden="true"><WorkDust/></div><div className="wrap"><div className="section-top" data-reveal><div className="eyebrow">01 / Selected work</div><h2 className="display">Long-form, short-form<br/>and podcast editing.</h2><p>Explore selected edits from our creative team. Podcast editing is also available for ongoing shows and creators.</p></div><div className="work-grid">{siteContent.work.map((item) => <WorkCard item={item} key={item.id}/>)}</div><SectionCTA/><div className="work-links"><a href="https://aretheynine.carrd.co/" target="_blank" rel="noreferrer">More video editing samples <ArrowRight size={14}/></a><a href="https://www.behance.net/gallery/258780945/fromyola-portfolio-2026" target="_blank" rel="noreferrer">Explore graphic design work <ArrowRight size={14}/></a></div></div><div className="cross-marquee" aria-hidden="true"><div className="marquee-band marquee-band-one"><span>CREATE WITH PURPOSE ✦ EDIT WITH IMPACT ✦ BUILT TO BE SEEN ✦ CREATE WITH PURPOSE ✦ EDIT WITH IMPACT ✦ BUILT TO BE SEEN ✦</span></div><div className="marquee-band marquee-band-two"><span>VIDEO ✦ DESIGN ✦ STORY ✦ VIDEO ✦ DESIGN ✦ STORY ✦</span></div><i className="marquee-spark spark-one">✦</i><i className="marquee-spark spark-two">✧</i></div></section>;
 }
 
 function Partnership() {
-  return <section className="section rule" id="partnership"><div className="wrap"><div className="section-top" data-reveal><div className="eyebrow">02 / Why partner</div><h2 className="display">Consistency is a creative advantage.</h2><p>Great content compounds when the people making it understand your brand, your audience and what you are building.</p></div><div className="compare" data-reveal><div className="compare-col"><div className="eyebrow">One-off production</div><h3 className="compare-title">A project.<br/>Then a reset.</h3><ul>{siteContent.comparison.once.map(x => <li key={x}>{x}</li>)}</ul></div><div className="compare-col good"><div className="eyebrow">Ongoing partnership</div><h3 className="compare-title">A rhythm that<br/>gets stronger.</h3><ul>{siteContent.comparison.ongoing.map(x => <li key={x}>{x}</li>)}</ul></div></div></div></section>;
+  return <section className="section rule" id="partnership"><div className="wrap"><div className="section-top" data-reveal><div className="eyebrow">02 / Why partner</div><h2 className="display">Consistency is a creative advantage.</h2><p>Great content compounds when the people making it understand your brand, your audience and what you are building.</p></div><div className="compare" data-reveal><div className="compare-col"><div className="eyebrow">One-off production</div><h3 className="compare-title">A project.<br/>Then a reset.</h3><ul>{siteContent.comparison.once.map(x => <li key={x}>{x}</li>)}</ul></div><div className="compare-col good"><div className="eyebrow">Ongoing partnership</div><h3 className="compare-title">A rhythm that<br/>gets stronger.</h3><ul>{siteContent.comparison.ongoing.map(x => <li key={x}>{x}</li>)}</ul></div></div><SectionCTA/></div></section>;
 }
 
 function Process() {
@@ -159,11 +192,11 @@ function Process() {
     const ctx = gsap.context(() => { ScrollTrigger.create({ trigger: listRef.current, start: "top 18%", end: "bottom 82%", pin: ".process-intro", pinSpacing: false }); gsap.fromTo(".process-progress", { scaleY: 0 }, { scaleY: 1, ease: "none", scrollTrigger: { trigger: listRef.current, start: "top 70%", end: "bottom 55%", scrub: true } }); }, listRef);
     return () => ctx.revert();
   }, []);
-  return <section className="section rule" id="process"><div className="wrap process-layout" ref={listRef}><div className="process-intro" data-reveal><div className="eyebrow">03 / How it works</div><h2 className="display">A clear process.<br/>A better rhythm.</h2><p>Five connected stages keep the work thoughtful, organized and moving forward.</p></div><div className="process-list"><span className="process-progress" aria-hidden="true"/>{siteContent.process.map((step) => <article className="process-step" key={step.number}><div className="num">{step.number}</div><div><h3>{step.title}</h3><p>{step.text}</p></div></article>)}</div></div></section>;
+  return <section className="section rule" id="process"><div className="wrap process-layout" ref={listRef}><div className="process-intro" data-reveal><div className="eyebrow">03 / How it works</div><h2 className="display">A clear process.<br/>A better rhythm.</h2><p>Five connected stages keep the work thoughtful, organized and moving forward.</p></div><div className="process-list"><span className="process-progress" aria-hidden="true"/>{siteContent.process.map((step) => <article className="process-step" key={step.number}><div className="num">{step.number}</div><div><h3>{step.title}</h3><p>{step.text}</p></div></article>)}</div><SectionCTA/></div></section>;
 }
 
 function Plans() {
-  return <section className="section rule" id="plans"><div className="wrap"><div className="section-top" data-reveal><div className="eyebrow">04 / Partnership options</div><h2 className="display">Choose the rhythm<br/>your brand needs.</h2><p>Monthly creative support with clear output and a defined workflow. Video and podcast editing are available, with final scope confirmed before kickoff.</p></div><div className="plan-grid">{siteContent.plans.map((plan) => <article className={`plan ${plan.featured ? "featured" : ""}`} key={plan.name}><div className="plan-label"><span>{plan.name}</span>{plan.featured && <span>Most selected</span>}</div><h3>{plan.name}</h3><div className="plan-price">{plan.price}<small> / month</small></div><p className="plan-desc">{plan.descriptor}</p><span className="podcast-tag">PODCAST EDITING AVAILABLE</span><ul>{plan.deliverables.map(x => <li key={x}>{x}</li>)}</ul><p className="turnaround">{plan.turnaround}</p><a className={plan.featured ? "btn" : "btn btn-ghost"} href={siteContent.calendly} target="_blank" rel="noreferrer">Discuss this plan <ArrowRight size={14}/></a></article>)}</div><p className="small" style={{ color: "var(--muted)", fontSize: 10, marginTop: 17 }}>*Turnaround begins once complete footage, references and an approved brief are received. Actual delivery schedules depend on complexity and agreed workload.</p></div></section>;
+  return <section className="section rule" id="plans"><div className="wrap"><div className="section-top" data-reveal><div className="eyebrow">04 / Partnership options</div><h2 className="display">Choose the rhythm<br/>your brand needs.</h2><p>Monthly creative support with clear output and a defined workflow. Video and podcast editing are available, with final scope confirmed before kickoff.</p></div><div className="plan-grid">{siteContent.plans.map((plan) => <article className={`plan ${plan.featured ? "featured" : ""}`} key={plan.name}><div className="plan-label"><span>{plan.name}</span>{plan.featured && <span>Most selected</span>}</div><h3>{plan.name}</h3><div className="plan-price">{plan.price}<small> / month</small></div><p className="plan-desc">{plan.descriptor}</p><span className="podcast-tag">PODCAST EDITING AVAILABLE</span><ul>{plan.deliverables.map(x => <li key={x}>{x}</li>)}</ul><p className="turnaround">{plan.turnaround}</p><a className={plan.featured ? "btn" : "btn btn-ghost"} href={siteContent.calendly} target="_blank" rel="noreferrer">Discuss this plan <ArrowRight size={14}/></a></article>)}</div><p className="small" style={{ color: "var(--muted)", fontSize: 10, marginTop: 17 }}>*Turnaround begins once complete footage, references and an approved brief are received. Actual delivery schedules depend on complexity and agreed workload.</p><SectionCTA label="Talk about your content"/></div></section>;
 }
 
 function Proof() {
@@ -172,12 +205,12 @@ function Proof() {
  {name:"Madmax",quote:"Video Production Venture has been our go-to agency for all our digital marketing needs. Their team is responsive, creative, and very strategic. We’ve seen great improvements in our online presence since working with them."},
  {name:"JL CS",quote:"Everything is on pack! Good quality of service, good quality of equipments. It was a great deal with Video Production Venture."}
  ];
- return <section className="section rule" id="proof"><div className="wrap"><div className="proof-heading" data-reveal><div><div className="eyebrow">05 / Client feedback</div><h2 className="proof-quote">Good work.<br/>Real words.</h2></div><p className="proof-note">Feedback shared with permission from clients who have worked with our team. Their words are presented as provided.</p></div><div className="review-grid">{reviews.map(r=><article className="review-card" key={r.name} data-reveal><div className="review-stars" aria-label="Five stars">★★★★★</div><p>“{r.quote}”</p><div className="review-person"><span className="review-avatar">{r.name.slice(0,1)}</span><span><strong>{r.name}</strong><small>Verified client feedback · Video Production Venture</small></span></div></article>)}</div></div></section>;
+ return <section className="section rule" id="proof"><div className="wrap"><div className="proof-heading" data-reveal><div><div className="eyebrow">05 / Client feedback</div><h2 className="proof-quote">Good work.<br/>Real words.</h2></div><p className="proof-note">Feedback shared with permission from clients who have worked with our team. Their words are presented as provided.</p></div><div className="review-grid">{reviews.map(r=><article className="review-card" key={r.name} data-reveal><div className="review-stars" aria-label="Five stars">★★★★★</div><p>“{r.quote}”</p><div className="review-person"><span className="review-avatar">{r.name.slice(0,1)}</span><span><strong>{r.name}</strong><small>Verified client feedback · Video Production Venture</small></span></div></article>)}</div><SectionCTA/></div></section>;
 }
 
 function FAQ() {
   const [active, setActive] = useState<number | null>(0);
-  return <section className="section rule" id="faq"><div className="wrap faq-layout"><div><div className="eyebrow">06 / Good to know</div><h2 className="display">A few things<br/>you might ask.</h2></div><div className="faq-list">{siteContent.faqs.map((item, i) => <div className="faq-item" key={item.q}><button className="faq-question" aria-controls={`faq-answer-${i}`} aria-expanded={active === i} onClick={() => setActive(active === i ? null : i)}><span>{item.q}</span><span aria-hidden="true">{active === i ? "−" : "+"}</span></button><div className="faq-answer" id={`faq-answer-${i}`} hidden={active !== i}>{item.a}</div></div>)}</div></div></section>;
+  return <section className="section rule" id="faq"><div className="wrap faq-layout"><div><div className="eyebrow">06 / Good to know</div><h2 className="display">A few things<br/>you might ask.</h2></div><div className="faq-list">{siteContent.faqs.map((item, i) => <div className="faq-item" key={item.q}><button className="faq-question" aria-controls={`faq-answer-${i}`} aria-expanded={active === i} onClick={() => setActive(active === i ? null : i)}><span>{item.q}</span><span aria-hidden="true">{active === i ? "−" : "+"}</span></button><div className="faq-answer" id={`faq-answer-${i}`} hidden={active !== i}>{item.a}</div></div>)}</div><SectionCTA/></div></section>;
 }
 
 function InquiryForm() {
@@ -198,16 +231,16 @@ function InquiryForm() {
 
 function AddOnServices() {
  const items=[["01","Social media management","Publishing support, content calendars and a consistent brand presence."],["02","Lead generation","Prospect research and outreach support to help fill your pipeline."],["03","Marketing automation","Follow-up workflows, lead routing and appointment booking systems."],["04","Graphic design","Branded graphics, campaign creatives and visual assets."]];
- return <section className="section rule add-ons" id="add-ons"><div className="wrap"><div className="section-top" data-reveal><div className="eyebrow">06 / Beyond the edit</div><h2 className="display">More ways to move<br/>your brand forward.</h2><p>Extend your content with practical creative and growth support from one connected team.</p></div><div className="addon-grid">{items.map(([n,t,d])=><article className="addon-card" key={n} data-reveal><span>{n}</span><h3>{t}</h3><p>{d}</p></article>)}</div><div className="addon-cta"><p>Need more than video editing?</p><a className="btn" href={siteContent.calendly} target="_blank" rel="noreferrer">Let’s discuss your project <ArrowRight size={14}/></a></div></div></section>;
+ return <section className="section rule add-ons" id="add-ons"><div className="wrap"><div className="section-top" data-reveal><div className="eyebrow">06 / Beyond the edit</div><h2 className="display">More ways to move<br/>your brand forward.</h2><p>Extend your content with practical creative and growth support from one connected team.</p></div><div className="addon-grid">{items.map(([n,t,d])=><article className="addon-card" key={n} data-reveal><span>{n}</span><h3>{t}</h3><p>{d}</p></article>)}</div><div className="addon-cta"><p>Need more than video editing?</p><a className="btn" href={siteContent.calendly} target="_blank" rel="noreferrer">Let’s discuss your project <ArrowRight size={14}/></a></div><SectionCTA label="Book a partnership call"/></div></section>;
 }
 function FinalCTA() {
- return <section className="final-cta" data-reveal><div className="wrap final-cta-inner"><div className="eyebrow">LET’S MAKE SOMETHING THAT MATTERS</div><h2 className="display">Your next chapter<br/>starts with a conversation.</h2><a className="btn" href={siteContent.calendly} target="_blank" rel="noreferrer">Book a discovery call <ArrowRight size={14}/></a></div></section>;
+ return <section className="final-cta" data-reveal><div className="wrap final-cta-inner"><div className="eyebrow">LET’S MAKE SOMETHING THAT MATTERS</div><h2 className="display">Your next chapter<br/>starts with a conversation.</h2><a className="btn" href={siteContent.calendly} target="_blank" rel="noreferrer">Book a partnership call <ArrowRight size={14}/></a></div></section>;
 }
 function Footer() {
-  return <footer className="footer"><div className="wrap"><div className="footer-top"><div><div className="footer-brand"><span className="footer-mark" aria-hidden="true"><Play size={13} fill="currentColor"/></span>VIDEO PRODUCTION VENTURE</div><p style={{ color: "var(--muted)", fontSize: 12, marginTop: 8 }}>{siteContent.footerLine}</p></div><nav className="footer-links" aria-label="Footer navigation"><a href="#work">Work</a><a href="#process">Process</a><a href="#plans">Partnerships</a><a href="#faq">FAQ</a><a href={siteContent.calendly} target="_blank" rel="noreferrer">Book a call ↗</a></nav></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Video Production Venture. All rights reserved.</span><span>Independent creative production · Ongoing partnerships</span></div></div></footer>;
+  return <footer className="footer"><div className="wrap"><div className="footer-top"><div><div className="footer-brand"><BrandMark/></div><p style={{ color: "var(--muted)", fontSize: 12, marginTop: 8 }}>{siteContent.footerLine}</p></div><nav className="footer-links" aria-label="Footer navigation"><a href="#work">Work</a><a href="#process">Process</a><a href="#plans">Partnerships</a><a href="#faq">FAQ</a><a href={siteContent.calendly} target="_blank" rel="noreferrer">Book a call ↗</a></nav></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Video Production Venture. All rights reserved.</span><span>Independent creative production · Ongoing partnerships</span></div></div></footer>;
 }
 
 export default function Site() {
   useMotion();
-  return <><Navigation/><main><Hero/><Work/><Partnership/><Process/><Plans/><Proof/><AddOnServices/><FAQ/><InquiryForm/></main><FinalCTA/><Footer/></>;
+  return <><CustomCursor/><Navigation/><main><Hero/><Work/><Partnership/><Process/><Plans/><Proof/><AddOnServices/><FAQ/><InquiryForm/></main><FinalCTA/><Footer/></>;
 }
