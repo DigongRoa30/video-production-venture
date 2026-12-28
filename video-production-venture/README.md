@@ -14,7 +14,7 @@ npm run dev
 - All website copy, package content, FAQs, and portfolio placeholders are centralized in `content/site-content.ts`.
 - Replace `public/videos/showreel.mp4` with the approved muted hero/showreel video. The same path is used by the sound-enabled player.
 - Add `public/videos/showreel.en.vtt` for accurate captions.
-- Replace the selected-work visual placeholders with approved project videos/posters before launch. Do not imply placeholder projects are real client work.
+- Four selected-work video samples are stored in `public/videos/`: two long-form and two short-form edits. The selected-work cards include native playback controls. Video editing attribution is credited to the team.
 - Replace `public/social/og-image.svg` if a final social sharing image is created.
 
 ## Inquiry form
@@ -41,3 +41,17 @@ Set `INQUIRY_WEBHOOK_URL` in the Vercel project environment variables to a trust
 - Reduced-motion users skip Lenis and GSAP motion; video previews are muted and lazy-loaded with `preload="none"`.
 - A full Next.js production build and Lighthouse run have not been completed in this environment because dependency installation could not finish. Run `npm install`, `npm run typecheck` and `npm run build` after extracting the project, then test the deployed site at the four target widths.
 - Replace all labelled portfolio placeholders with authorized media and add the real showreel plus accurate captions before launch. No client, testimonial or performance claim has been fabricated.
+
+
+## Latest website update
+
+- Added four supplied video samples to the Selected Work section (two landscape long-form samples and two portrait short-form samples).
+- Updated monthly package pricing to $1,397 / $2,897 / $3,697.
+- Added podcast editing as an available service and inquiry-form option.
+- Changed the hero secondary CTA to “Watch Sample” and linked it to the supplied YouTube URL.
+- Used the first long-form sample as the hero background footage.
+- Improved responsive CTA layout and added subtle hover/scroll motion refinements.
+
+### Testimonials
+
+The testimonial area intentionally does not contain a third-party review presented as a customer of Video Production Venture. Publish only feedback from your own clients, quoted accurately and with their permission.

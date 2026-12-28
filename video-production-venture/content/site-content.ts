@@ -3,19 +3,20 @@ export const siteContent = {
   descriptor: "Ongoing video content partnerships",
   calendly: "https://calendly.com/japhron1993/30min",
   email: "[Add business email]",
-  media: { showreel: "/videos/showreel.mp4", showreelPoster: "/images/showreel-poster.svg", captions: "/videos/showreel.en.vtt", socialImage: "/social/og-image.svg" },
+  media: { showreel: "/videos/long-form-1.mp4", showreelPoster: "/images/showreel-poster.svg", captions: "/videos/showreel.en.vtt", socialImage: "/social/og-image.svg" },
   hero: {
     eyebrow: "CREATIVE PARTNERSHIPS · BUILT FOR CONSISTENCY",
     headline: ["Make your", "brand impossible", "to scroll past."],
     supporting: "A dedicated creative partner for brands that need a steady flow of thoughtful, high-quality video content—not another one-off edit.",
-    reelLabel: "Watch the reel",
+    reelLabel: "Watch Sample",
+    reelUrl: "https://www.youtube.com/watch?v=jKTg5qlXIBA&time_continue=35&source_ve_path=NzY3NTg&embeds_referring_euri=https%3A%2F%2Faretheynine.carrd.co%2F",
     mediaLabel: "Showreel placeholder — add an approved video in content/site-content.ts"
   },
   work: [
-    { id: "01", client: "CLIENT / PROJECT PLACEHOLDER", format: "SHORT-FORM SERIES", role: "Editing · Motion · Captions", shape: "tall", visual: "warm", videoSrc: "" },
-    { id: "02", client: "CLIENT / PROJECT PLACEHOLDER", format: "YOUTUBE CONTENT", role: "Story edit · Pacing · Sound", shape: "wide", visual: "grain", videoSrc: "" },
-    { id: "03", client: "CLIENT / PROJECT PLACEHOLDER", format: "BRAND FILM", role: "Creative edit · Finishing", shape: "wide", visual: "orange", videoSrc: "" },
-    { id: "04", client: "CLIENT / PROJECT PLACEHOLDER", format: "SOCIAL CONTENT", role: "Reels · Shorts · Repurposing", shape: "tall", visual: "stone", videoSrc: "" }
+    { id: "01", client: "VIDEO EDITING SAMPLE 01", format: "LONG-FORM VIDEO", role: "Video editing · Team", shape: "landscape", visual: "grain", videoSrc: "/videos/long-form-1.mp4" },
+    { id: "02", client: "VIDEO EDITING SAMPLE 02", format: "LONG-FORM VIDEO", role: "Video editing · Team", shape: "landscape", visual: "orange", videoSrc: "/videos/long-form-2.mp4" },
+    { id: "03", client: "VIDEO EDITING SAMPLE 03", format: "SHORT-FORM VIDEO", role: "Video editing · Team", shape: "portrait", visual: "warm", videoSrc: "/videos/short-form-1.mp4" },
+    { id: "04", client: "VIDEO EDITING SAMPLE 04", format: "SHORT-FORM VIDEO", role: "Video editing · Team", shape: "portrait", visual: "stone", videoSrc: "/videos/short-form-2.mp4" }
   ],
   comparison: {
     once: ["A new brief every time", "Inconsistent visual language", "Repeated onboarding", "Reactive content production"],
@@ -29,16 +30,17 @@ export const siteContent = {
     { number: "05", title: "Improve", text: "We review what is resonating and use those learnings to make the next cycle stronger." }
   ],
   plans: [
-    { name: "Starter", price: "$1,197", descriptor: "A dependable editing rhythm.", deliverables: ["12 short-form videos / month", "Captions and subtitles", "Basic transitions and graphics", "1 revision per video", "Monthly content coordination"], turnaround: "Typical first cut: 2–3 business days*", featured: false },
-    { name: "Growth", price: "$2,497", descriptor: "More output. More creative continuity.", deliverables: ["20 short-form videos / month", "Advanced editing and branded graphics", "Captions and subtitles", "2 revisions per video", "Content planning support", "Monthly performance review"], turnaround: "Typical first cut: 2–3 business days*", featured: true },
-    { name: "Premium", price: "$3,197", descriptor: "Editing plus publishing support.", deliverables: ["30 short-form videos / month", "Advanced editing", "Basic social media management", "Scheduling and publishing", "Caption writing and content calendar", "Monthly performance report"], turnaround: "Production schedule agreed at onboarding*", featured: false }
+    { name: "Starter", price: "$1,397", descriptor: "A dependable editing rhythm.", deliverables: ["12 short-form videos / month", "Captions and subtitles", "Basic transitions and graphics", "1 revision per video", "Monthly content coordination", "Podcast editing available"], turnaround: "Typical first cut: 2–3 business days*", featured: false },
+    { name: "Growth", price: "$2,897", descriptor: "More output. More creative continuity.", deliverables: ["20 short-form videos / month", "Advanced editing and branded graphics", "Captions and subtitles", "2 revisions per video", "Content planning support", "Monthly performance review", "Podcast editing available"], turnaround: "Typical first cut: 2–3 business days*", featured: true },
+    { name: "Premium", price: "$3,697", descriptor: "Editing plus publishing support.", deliverables: ["30 short-form videos / month", "Advanced editing", "Basic social media management", "Scheduling and publishing", "Caption writing and content calendar", "Monthly performance report", "Podcast editing available"], turnaround: "Production schedule agreed at onboarding*", featured: false }
   ],
   proof: {
-    heading: "Proof belongs here—not made-up promises.",
-    note: "Add approved client quotes, project examples and verified performance outcomes once permission and evidence are in place.",
-    placeholders: ["CLIENT TESTIMONIAL PLACEHOLDER", "VERIFIED RESULT / CASE STUDY PLACEHOLDER"]
+    heading: "Real work. Honest feedback.",
+    note: "We only publish feedback from our own clients with their permission. We are collecting approved testimonials and verified project results—no third-party reviews are presented as our customers’ words.",
+    placeholders: ["CLIENT FEEDBACK — COMING SOON", "VERIFIED PROJECT RESULTS — IN PROGRESS"]
   },
   faqs: [
+    { q: "Do you edit podcasts?", a: "Yes. Podcast editing is available, including episode cleanup, pacing, audio balancing, multicamera editing when footage is supplied, and short clips for social media. Scope is confirmed before kickoff." },
     { q: "Who owns the finished videos?", a: "Ownership and usage rights are defined in each client agreement. We will specify when rights transfer, what source files are included and which third-party assets remain subject to their own licenses." },
     { q: "How do revisions work?", a: "Each package includes a defined number of revision rounds per video. Feedback should be consolidated into one clear set of notes. Changes outside the agreed brief may require a separate quote." },
     { q: "What are the turnaround times?", a: "Typical first cuts are targeted for 2–3 business days after we receive complete footage, references and a confirmed brief. Larger or more complex projects receive a mutually agreed schedule." },

@@ -90,38 +90,45 @@ function ReelModal({ open, onClose }: { open: boolean; onClose: () => void }) {
 }
 
 function Hero() {
-  const [player, setPlayer] = useState(false);
   const buttonRef = useRef<HTMLAnchorElement>(null);
   useEffect(() => {
     const el = buttonRef.current;
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const move = (e: MouseEvent) => { const r = el.getBoundingClientRect(); gsap.to(el, { x: (e.clientX - r.left - r.width / 2) * 0.12, y: (e.clientY - r.top - r.height / 2) * 0.16, duration: 0.35, ease: "power2.out" }); };
+    const move = (e: MouseEvent) => { const r = el.getBoundingClientRect(); gsap.to(el, { x: (e.clientX - r.left - r.width / 2) * 0.1, y: (e.clientY - r.top - r.height / 2) * 0.12, duration: 0.35, ease: "power2.out" }); };
     const reset = () => gsap.to(el, { x: 0, y: 0, duration: 0.55, ease: "elastic.out(1,.4)" });
     el.addEventListener("mousemove", move); el.addEventListener("mouseleave", reset);
     return () => { el.removeEventListener("mousemove", move); el.removeEventListener("mouseleave", reset); };
   }, []);
-  return <><section className="hero" id="top"><div className="hero-media"><video autoPlay muted loop playsInline preload="none" poster={siteContent.media.showreelPoster} aria-hidden="true"><source src={siteContent.media.showreel} type="video/mp4"/></video></div><div className="hero-grain"/><div className="wrap hero-content"><div className="hero-copy"><div className="eyebrow">{siteContent.hero.eyebrow}</div><h1 className="display">{siteContent.hero.headline.map((line, i) => <span className="hero-line" key={i}><i>{line}</i></span>)}</h1><p className="hero-sub">{siteContent.hero.supporting}</p><div className="hero-actions"><a ref={buttonRef} className="btn" href={siteContent.calendly} target="_blank" rel="noreferrer">Book a partnership call <ArrowRight size={15}/></a><button className="btn btn-ghost" onClick={() => setPlayer(true)}><span className="watch-icon"><Play size={11} fill="currentColor"/></span>{siteContent.hero.reelLabel}</button></div></div><div className="hero-side">An ongoing creative relationship, built around the rhythm your brand needs to show up consistently.</div></div><div className="hero-bottom"><span>Independent creative production</span><span>Scroll to explore <ArrowDownRight size={12} style={{ display: "inline", verticalAlign: "middle" }}/></span></div></section><ReelModal open={player} onClose={() => setPlayer(false)}/></>;
+  return <section className="hero" id="top">
+    <div className="hero-media"><video autoPlay muted loop playsInline preload="metadata" poster={siteContent.media.showreelPoster} aria-hidden="true"><source src={siteContent.media.showreel} type="video/mp4"/></video><div className="hero-vignette"/></div>
+    <div className="hero-grain"/>
+    <div className="wrap hero-content"><div className="hero-copy">
+      <div className="eyebrow">{siteContent.hero.eyebrow}</div>
+      <h1 className="display">{siteContent.hero.headline.map((line, i) => <span className="hero-line" key={i}><i>{line}</i></span>)}</h1>
+      <p className="hero-sub">{siteContent.hero.supporting}</p>
+      <div className="hero-actions">
+        <a ref={buttonRef} className="btn hero-primary" href={siteContent.calendly} target="_blank" rel="noreferrer">Book a partnership call <ArrowRight size={15}/></a>
+        <a className="btn btn-ghost hero-sample" href={siteContent.hero.reelUrl} target="_blank" rel="noreferrer"><span className="watch-icon"><Play size={11} fill="currentColor"/></span>Watch Sample</a>
+      </div>
+    </div><div className="hero-side">An ongoing creative relationship, built around the rhythm your brand needs to show up consistently.</div></div>
+    <div className="hero-bottom"><span>Independent creative production</span><span>Scroll to explore <ArrowDownRight size={12} style={{ display: "inline", verticalAlign: "middle" }}/></span></div>
+  </section>;
 }
 
 function WorkCard({ item }: { item: (typeof siteContent.work)[number] }) {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video || !item.videoSrc) return;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting && window.matchMedia("(hover: none)").matches) video.play().catch(() => undefined);
-      else if (!entry.isIntersecting) video.pause();
-    }, { threshold: 0.55 });
-    observer.observe(video);
-    return () => observer.disconnect();
-  }, [item.videoSrc]);
-  const play = () => videoRef.current?.play().catch(() => undefined);
-  const pause = () => { if (videoRef.current) { videoRef.current.pause(); videoRef.current.currentTime = 0; } };
-  return <article className="work-item" data-reveal><div className="work-frame" onMouseEnter={play} onMouseLeave={pause} onMouseMove={(e) => { const cursor = e.currentTarget.querySelector<HTMLElement>(".play-cursor"); if (cursor) { const rect = e.currentTarget.getBoundingClientRect(); cursor.style.left = `${e.clientX - rect.left}px`; cursor.style.top = `${e.clientY - rect.top}px`; } }}><div className={`work-art ${item.visual}`}><span className="frame-word">{item.id}</span></div>{item.videoSrc && <video ref={videoRef} className="work-preview" muted loop playsInline preload="none" aria-label={`${item.format} portfolio preview`}><source src={item.videoSrc} type="video/mp4"/></video>}<span className="placeholder-label">{item.videoSrc ? "Portfolio preview" : "Portfolio media placeholder"}</span>{item.videoSrc && <span className="play-cursor">PLAY</span>}</div><div className="work-meta"><span>{item.client} · {item.format}</span><span>{item.role}</span></div></article>;
+  return <article className="work-item" data-reveal>
+    <div className={`work-frame ${item.shape}`}>
+      <video className="work-player" controls preload="metadata" playsInline aria-label={`${item.format} video editing sample`}>
+        <source src={item.videoSrc} type="video/mp4"/>
+        Your browser does not support HTML video.
+      </video>
+    </div>
+    <div className="work-meta"><span>{item.client} · {item.format}</span><span>{item.role}</span></div>
+  </article>;
 }
 
 function Work() {
-  return <section className="section" id="work"><div className="wrap"><div className="section-top" data-reveal><div className="eyebrow">01 / Selected work</div><h2 className="display">Different stories.<br/>One considered craft.</h2><p>From social-first edits to longer-form storytelling, we shape footage into content made for the way people watch today.</p></div><div className="work-grid">{siteContent.work.map((item) => <WorkCard item={item} key={item.id}/>)}</div></div></section>;
+  return <section className="section" id="work"><div className="wrap"><div className="section-top" data-reveal><div className="eyebrow">01 / Selected work</div><h2 className="display">Long-form, short-form<br/>and podcast editing.</h2><p>Explore long-form and short-form edits from our team. Podcast editing is also available for ongoing shows and creators.</p></div><div className="work-grid">{siteContent.work.map((item) => <WorkCard item={item} key={item.id}/>)}</div></div></section>;
 }
 
 function Partnership() {
@@ -139,7 +146,7 @@ function Process() {
 }
 
 function Plans() {
-  return <section className="section rule" id="plans"><div className="wrap"><div className="section-top" data-reveal><div className="eyebrow">04 / Partnership options</div><h2 className="display">Choose the rhythm<br/>your brand needs.</h2><p>Monthly creative support with clear output and a defined workflow. Final scope, footage limits and posting requirements are confirmed before kickoff.</p></div><div className="plan-grid">{siteContent.plans.map((plan) => <article className={`plan ${plan.featured ? "featured" : ""}`} key={plan.name}><div className="plan-label"><span>{plan.name}</span>{plan.featured && <span>Most selected</span>}</div><h3>{plan.name}</h3><div className="plan-price">{plan.price}<small> / month</small></div><p className="plan-desc">{plan.descriptor}</p><ul>{plan.deliverables.map(x => <li key={x}>{x}</li>)}</ul><p className="turnaround">{plan.turnaround}</p><a className={plan.featured ? "btn" : "btn btn-ghost"} href={siteContent.calendly} target="_blank" rel="noreferrer">Discuss this plan <ArrowRight size={14}/></a></article>)}</div><p className="small" style={{ color: "var(--muted)", fontSize: 10, marginTop: 17 }}>*Turnaround begins once complete footage, references and an approved brief are received. Actual delivery schedules depend on complexity and agreed workload.</p></div></section>;
+  return <section className="section rule" id="plans"><div className="wrap"><div className="section-top" data-reveal><div className="eyebrow">04 / Partnership options</div><h2 className="display">Choose the rhythm<br/>your brand needs.</h2><p>Monthly creative support with clear output and a defined workflow. Video and podcast editing are available, with final scope confirmed before kickoff.</p></div><div className="plan-grid">{siteContent.plans.map((plan) => <article className={`plan ${plan.featured ? "featured" : ""}`} key={plan.name}><div className="plan-label"><span>{plan.name}</span>{plan.featured && <span>Most selected</span>}</div><h3>{plan.name}</h3><div className="plan-price">{plan.price}<small> / month</small></div><p className="plan-desc">{plan.descriptor}</p><span className="podcast-tag">PODCAST EDITING AVAILABLE</span><ul>{plan.deliverables.map(x => <li key={x}>{x}</li>)}</ul><p className="turnaround">{plan.turnaround}</p><a className={plan.featured ? "btn" : "btn btn-ghost"} href={siteContent.calendly} target="_blank" rel="noreferrer">Discuss this plan <ArrowRight size={14}/></a></article>)}</div><p className="small" style={{ color: "var(--muted)", fontSize: 10, marginTop: 17 }}>*Turnaround begins once complete footage, references and an approved brief are received. Actual delivery schedules depend on complexity and agreed workload.</p></div></section>;
 }
 
 function Proof() {
@@ -164,7 +171,7 @@ function InquiryForm() {
       setStatus("success"); setMessage("Thanks — your inquiry has been received."); form.reset();
     } catch (err) { setStatus("error"); setMessage(err instanceof Error ? err.message : "Something went wrong. Please try again."); }
   }
-  return <section className="cta-section" id="inquiry"><div className="wrap cta-grid"><div><div className="eyebrow">07 / Start a conversation</div><h2 className="display">Let's build your content rhythm.</h2><p>Tell us what you are creating, where you want to show up and what consistent content would make possible. Or book a partnership call directly.</p><a className="btn" href={siteContent.calendly} target="_blank" rel="noreferrer">Book a partnership call <ArrowRight size={15}/></a></div><form className="form" onSubmit={submit}><div className="field" aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}><label htmlFor="website">Leave this field empty</label><input id="website" name="website" tabIndex={-1} autoComplete="off"/></div><div className="field"><label htmlFor="name">Your name</label><input id="name" name="name" autoComplete="name" required minLength={2} placeholder="Name"/></div><div className="field"><label htmlFor="email">Work email</label><input id="email" name="email" type="email" autoComplete="email" required placeholder="you@company.com"/></div><div className="field"><label htmlFor="business">Brand / business</label><input id="business" name="business" required placeholder="Your brand or business"/></div><div className="field"><label htmlFor="need">What do you need help creating?</label><select id="need" name="need" required defaultValue=""><option value="" disabled>Select a content need</option><option>Short-form video / Reels / Shorts</option><option>YouTube / long-form editing</option><option>Ongoing social media content</option><option>Full content partnership</option><option>Not sure yet</option></select></div><div className="field"><label htmlFor="message">A little about your goals</label><textarea id="message" name="message" required minLength={10} placeholder="Tell us about your content, audience and goals..."/></div><button className="btn" type="submit" disabled={status === "loading"}>{status === "loading" ? "Sending…" : "Send inquiry"} <ArrowRight size={14}/></button><p className="form-status" role="status" aria-live="polite">{message || "Your details will only be used to respond to this inquiry."}</p></form></div></section>;
+  return <section className="cta-section" id="inquiry"><div className="wrap cta-grid"><div><div className="eyebrow">07 / Start a conversation</div><h2 className="display">Let's build your content rhythm.</h2><p>Tell us what you are creating, where you want to show up and what consistent content would make possible. Or book a partnership call directly.</p><a className="btn" href={siteContent.calendly} target="_blank" rel="noreferrer">Book a partnership call <ArrowRight size={15}/></a></div><form className="form" onSubmit={submit}><div className="field" aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}><label htmlFor="website">Leave this field empty</label><input id="website" name="website" tabIndex={-1} autoComplete="off"/></div><div className="field"><label htmlFor="name">Your name</label><input id="name" name="name" autoComplete="name" required minLength={2} placeholder="Name"/></div><div className="field"><label htmlFor="email">Work email</label><input id="email" name="email" type="email" autoComplete="email" required placeholder="you@company.com"/></div><div className="field"><label htmlFor="business">Brand / business</label><input id="business" name="business" required placeholder="Your brand or business"/></div><div className="field"><label htmlFor="need">What do you need help creating?</label><select id="need" name="need" required defaultValue=""><option value="" disabled>Select a content need</option><option>Short-form video / Reels / Shorts</option><option>YouTube / long-form editing</option><option>Podcast editing</option><option>Ongoing social media content</option><option>Full content partnership</option><option>Not sure yet</option></select></div><div className="field"><label htmlFor="message">A little about your goals</label><textarea id="message" name="message" required minLength={10} placeholder="Tell us about your content, audience and goals..."/></div><button className="btn" type="submit" disabled={status === "loading"}>{status === "loading" ? "Sending…" : "Send inquiry"} <ArrowRight size={14}/></button><p className="form-status" role="status" aria-live="polite">{message || "Your details will only be used to respond to this inquiry."}</p></form></div></section>;
 }
 
 function Footer() {
