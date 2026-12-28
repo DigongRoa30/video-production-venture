@@ -9,7 +9,7 @@ export const siteContent = {
     headline: ["Make your", "brand impossible", "to scroll past."],
     supporting: "A dedicated creative partner for brands that need a steady flow of thoughtful, high-quality video content—not another one-off edit.",
     reelLabel: "Watch Sample",
-    reelUrl: "https://www.youtube.com/watch?v=jKTg5qlXIBA&time_continue=35&source_ve_path=NzY3NTg&embeds_referring_euri=https%3A%2F%2Faretheynine.carrd.co%2F",
+    reelUrl: "https://www.youtube.com/watch?v=YHkGexuhwFY&t=171s",
     mediaLabel: "Showreel placeholder — add an approved video in content/site-content.ts"
   },
   work: [
@@ -17,6 +17,15 @@ export const siteContent = {
     { id: "02", client: "VIDEO EDITING SAMPLE 02", format: "LONG-FORM VIDEO", role: "Video editing · Team", shape: "landscape", visual: "orange", videoSrc: "/videos/long-form-2.mp4" },
     { id: "03", client: "VIDEO EDITING SAMPLE 03", format: "SHORT-FORM VIDEO", role: "Video editing · Team", shape: "portrait", visual: "warm", videoSrc: "/videos/short-form-1.mp4" },
     { id: "04", client: "VIDEO EDITING SAMPLE 04", format: "SHORT-FORM VIDEO", role: "Video editing · Team", shape: "portrait", visual: "stone", videoSrc: "/videos/short-form-2.mp4" }
+,
+    { id: "05", client: "INTERIOR DESIGN SHOWCASE", format: "SHORT-FORM VIDEO", role: "Video editing · Team", shape: "portrait", visual: "warm", videoSrc: "/videos/short-form-interior-kitchen.mp4" },
+    { id: "06", client: "INTERIOR BEFORE & AFTER", format: "SHORT-FORM VIDEO", role: "Video editing · Team", shape: "portrait", visual: "warm", videoSrc: "/videos/short-form-interior-before-after.mp4" },
+    { id: "07", client: "CONSTRUCTION PROCESS", format: "SHORT-FORM VIDEO", role: "Video editing · Team", shape: "portrait", visual: "warm", videoSrc: "/videos/short-form-construction-process.mp4" },
+    { id: "08", client: "LUXURY PROPERTY SHOWCASE", format: "SHORT-FORM VIDEO", role: "Video editing · Team", shape: "portrait", visual: "warm", videoSrc: "/videos/short-form-luxury-property.mp4" },
+    { id: "09", client: "PROPERTY PROMO", format: "SHORT-FORM VIDEO", role: "Video editing · Team", shape: "portrait", visual: "warm", videoSrc: "/videos/short-form-property-promo.mp4" },
+    { id: "10", client: "INTERIOR WALKTHROUGH", format: "SHORT-FORM VIDEO", role: "Video editing · Team", shape: "portrait", visual: "warm", videoSrc: "/videos/short-form-interior-walkthrough.mp4" },
+    { id: "11", client: "INTERIOR DETAILS", format: "SHORT-FORM VIDEO", role: "Video editing · Team", shape: "portrait", visual: "warm", videoSrc: "/videos/short-form-interior-details.mp4" },
+    { id: "12", client: "LIFESTYLE REEL", format: "SHORT-FORM VIDEO", role: "Video editing · Team", shape: "portrait", visual: "warm", videoSrc: "/videos/short-form-lifestyle-reel.mp4" }
   ],
   comparison: {
     once: ["A new brief every time", "Inconsistent visual language", "Repeated onboarding", "Reactive content production"],
